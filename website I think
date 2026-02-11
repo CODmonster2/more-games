@@ -1,0 +1,24 @@
+const express = require('express');
+const { createProxyMiddleware } = require('http-proxy-middleware');
+
+const app = express();
+
+// Proxy configuration
+app.use('/', createProxyMiddleware({
+    target: '
+', // The destination
+    changeOrigin: true,           // Needed for virtual hosted sites like GitHub
+    pathRewrite: {
+        '^/': '/',                // Retain the original path
+    },
+    onProxyRes: function (proxyRes, req, res) {
+        // Optional: Modify headers to allow cross-origin requests
+        res.setHeader('Access-Control-Allow-Origin', '*');
+    }
+}));
+
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log(`GitHub proxy running at http://localhost:${PORT}`);
+});
+pip install flask requests
